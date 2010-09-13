@@ -1,8 +1,12 @@
+h2. Overview
+
 Here are some thoughts about where I would like to push my plugins :
 
 * Taskjuggler
 * Workload
 * PMO
+
+h2. Workload
 
 Workload should :
 * Transform the paradigm to days and not hours.  It is a small but significant change that would make my life much more enjoyable.  This would imply putting hour information in the task attributes, timesheet, time log entry. Basically, there would by an export filter on tasks that would export the time in days (even by units of 0,125 representing one hour).  I would see this as a box that has 1, 1/2, 1/4, 1/8, 3/4, 3/8, 5/8, 7/8 values.
@@ -10,6 +14,8 @@ Workload should :
 * Export the data into a HTML document with a .xls extension.
 * Export the data into a CSV file with columns : project.id, project.name, category.name, issue.id, issue.name, user.login, effort done, effort todo, date debut, date fin, priority
 * Import massive updates with regards to start date, due date, effort still needed, priority, person
+
+h2. PMO
 
 PMO should :
 * Present a summary table by project, by project category, by resource
@@ -19,5 +25,45 @@ PMO should :
 * Always take into account all projects
 * Allocat time to recurrent activities
 
+h2. Task Juggler
+
 TaskJuggler should :
-* 
+* Import a file uploaded from the browser (temporary solution)
+* Export a file by a link to the browser without formating (low priority)
+* Have appropriate HTML and CSV format exports
+** Specifiy those appropriate formats
+* Separate todo and done workloads with separate tasks
+* Input ressource information : Weekly schedule, Vacation days, 
+* Allocate each resource to each task with future effort, done effort
+
+Taskjuggler will probably, for planning reasons, separate tasks in 2 per allocated resource.  If Tom and John are working on #450 TaskOne with done and todo worklads, we would see this :
+* Task450
+** Done450John : 4 days
+** ToDo450John : 2 days
+** Done450Tom : 3 days
+** ToDo450Tom : 1 day
+
+Taskjuggler is a tough on, because of the syncronisation aspect.  Lets consider 4 kinds of tasks :
+* Not started
+* Started
+* Finished
+
+Finished tasks will work as follows :
+* DoneWork == Estimated work in Redmine
+* Progress == 100% in redmine
+* Status == "Closed"
+* Start and End are calculated by bookings
+* Taskjuggler flag "scheduled" is assigned
+* Export from Redmine to Taskjuggler will be one task for all (nothing to juggle)
+
+Not started tasks will work as follows :
+* Done Work == 0
+* Progress == 0
+* Status == "1_New" or the initial status
+* Start and end are empty or in the future (but not important)
+* Force start date and force end date can be checked
+** If these dates are checked, we may need to pre-allocate workload
+
+
+
+h2. Underview

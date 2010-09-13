@@ -1,0 +1,8 @@
+Here are some thoughts about where I would like to push my plugins :
+
+* Taskjuggler
+* Workload
+* PMO
+
+Workload should :
+* Transform the paradigm to days and not hours.  It is a small but significant change that would make my life much more enjoyable.  This would imply putting hour information in the task attributes, timesheet, time log entry. Basically, there would by an export filter on tasks that would export the time in days (even by units of 0,125 representing one hour).

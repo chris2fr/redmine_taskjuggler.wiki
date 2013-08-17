@@ -2,6 +2,9 @@ The demo is available here : http://redtask.configmagic.com/
 It is a vanilla Redmine 2.3 installation, so the admin password is admin:admin.
 You will need TaskJuggler 3 installed on your computer to make it work.
 
+See README.rdoc for more information : 
+https://github.com/chris2fr/redmine_taskjuggler/blob/master/README.rdoc
+
 Here are some screenshots
 
 ![project_edit.png](https://raw.github.com/chris2fr/redmine_taskjuggler/0.1/users/christopher/images/project_edit.png)
@@ -27,4 +30,3 @@ Here are some screenshots
 ![taskjuggler_3_upload.png](https://raw.github.com/chris2fr/redmine_taskjuggler/0.1/users/christopher/images/taskjuggler_3_upload.png)
 
 ![taskjuggler_3-2_upload-rule_the_world.png](https://raw.github.com/chris2fr/redmine_taskjuggler/0.1/users/christopher/images/taskjuggler_3-2_upload-rule_the_world.png)
-

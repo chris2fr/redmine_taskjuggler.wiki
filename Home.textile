@@ -1,7 +1,0 @@
-Welcome to the redmine_taskjuggler wiki!
-
-This plug current does Workload, Taskjuggler export and Taskjuggler import (these last two are not yet menu items, but they're in there).
-
-The target is to incoporate Taskjuggler directly for future task planning.
-
-Much of the implementation reasoning is visible in [[Thoughts]]

@@ -1,15 +1,15 @@
-h1. Installing supervisor
+# Installing supervisor
 
- sudo apt-get install supervisor
+ `sudo apt-get install supervisor`
 
-h1. Setting up supervisor
+# Setting up supervisor
 
 Add these lines to /etc/supervisor/supervisord.conf:
 
- [inet_http_server]
- port=:9001
- username=reddy
- password=m@nky
+>  [inet_http_server]
+>  port=:9001
+>  username=reddy
+>  password=m@nky
 
 You now can check supervisor at http://localhost:9001/ (username and password as above).
 

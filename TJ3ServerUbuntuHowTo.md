@@ -1,6 +1,6 @@
 This howto describes how to set up the Taskjuggler server daemon on Ubuntu. 
 
-## Introduction
+# Introduction
 
 [Taskjuggler](http://www.taskjuggler.org) is release-planning and budget calculation open-source software.  Once installed, Taskjuggler can be run from a command-line with the command "tj3" on Linux, Mac and Windows. TJ3 takes a Taskjuggler project file and includes as input and outputs varios reports in HTML, CSV, OpenWorkbench, and Microsoft Project.
 
@@ -9,10 +9,12 @@ Taskjuggler also proposes a server infrastructure for the following purposes :
 * Optionally a web server for the most recent reports on a project
 * Optionally timesheet and timesheet validation sending and receiving 
 
+[Supervisor](http://supervisord.org/) is a process control and monitoring framework. Supervisor will allow the continued execution and restarting if necessary of the different daemons in the Taskjuggler server infrastructure.
+
 Here is the infrastructure of the Taskjuggler server :
     tj3d - The Taskjuggler server daemon
     tj3client - The Taskjuggler program for interacting with tj3s over a network
-    tj3web - An optional webserver that publishes HTML reports from tj3d
+    tj3webd - An optional webserver that publishes HTML reports from tj3d
 
 Taskjuggler project files are text files with the ".tjp" extension written in a declarative [Taskjuggler syntax](http://www.taskjuggler.org/tj3/manual/Tutorial.html). A taskjuggler project file may include one or more Taskjuggler include ".tji" files. 
 
@@ -20,7 +22,7 @@ A classic use of taskjuggler may be typing in on the command-line `tj3 example.t
 
 The taskjuggler server framework can store the Taskjuggler projects in a database on a daemon instead of in a text file. This is done by communication between the `tj3client` (a command-line client) and `tj3d` (the daemon server) programs. A typical scenario consists of the tj3client registering a project on the server, sending updates, and requesting a report. In the begining, the daemon would be started on the server with `# tj3d` then at some point a client would register or update projects `tj3client add example.tjp` and request reports `tjp3client report example alldates.csv`.
 
-The taskjuggler server framework also proposes a web server "tj3web" to consult reports from tj3s, and an email interaction for time-sheet update and validation with specific configurations of tj3d. The scope of the current howto is the working of tj3d exclusively.
+The taskjuggler server framework also proposes a web server "tj3web" to consult reports from tj3s, and an email interaction for time-sheet update and validation with specific configurations of tj3d. The scope of the current howto is the working of tj3d and tj3webd with Supervisor.
 
 # Environment Setup & Prerequisite Steps
 
@@ -32,23 +34,6 @@ Instructions for installing Taskjuggler may be obtained from [taskjuggler.org](h
 
 We use Supervisor for maintaining the taskjuggler daemon live. The easy way to install supervisor on a Debian or Ubuntu machine is `sudo apt-get install supervisor`.
 
-## Creation of a taskjuggler user
-
-We will use a new user "taskjuggler" for the execution of the taskjuggler daemon. I added it with the command-line `adduser taskjuggler`. It has the home directory `/home/taskjuggler`. For the rest of this documentation, we will use this home directory.
-
-# System configuration
-
-## Key Files and Directories
-
-The following files and directories will be created for this setup
-
-    /home/taskjuggler/taskjuggler.rc - The configuration file for tj3s
-    /home/taskjuggler/tj3dvar/ - The folder where the daemon will do its work
-    /home/taskjuggler/tj3dvar/projects/ - Project files repository (I think)
-    /home/taskjuggler/tj3dvar/logs/ - Project execution logs
-
-## Setting up supervisor
-
 Add these lines to /etc/supervisor/supervisord.conf:
 
     [inet_http_server]
@@ -58,34 +43,73 @@ Add these lines to /etc/supervisor/supervisord.conf:
 
 You now can check supervisor at http://localhost:9001/ (username and password as above).
 
-# Adding TaskJuggler services tj3d and tj3webd
+We will also create files here
 
-Assume that taskjuggler version 3 or higher is installed. Working directory of *.tjp и *.tjl is /var/www/redmine/taskjuggler/ where /var/www/redmine/taskjuggler — symbolic link to /usr/local/share/redmine/public/. Folder should have user and group access for www-data (chown -R /var/www/redmine/taskjuggler www-data:www-data).
+    /etc/supervisor/conf.g/tj3d.conf - A configuration file in Supervisor for tj3d
+    /etc/supervisor/conf.g/tj3web.conf - A configuration file in Supervisor for tj3web
 
-Add file /var/www/redmine/taskjuggler/.taskjugglerrc:
+## Creation of a taskjuggler user and working directories
 
-    <code class="YAML">
+We will use a new user "taskjuggler" for the execution of the taskjuggler daemon. I added it with the command-line `adduser taskjuggler`. It has the home directory `/home/taskjuggler`. For the rest of this documentation, we will use this home directory.
+
+The following files and directories will be created for this setup. You may change them as you see fit.
+
+    /home/taskjuggler/taskjuggler.rc - The configuration file for tj3s
+    /home/taskjuggler/tj3dvar/ - The folder where the daemon will do its work
+    /home/taskjuggler/tj3dvar/projects/ - Project files repository (I think)
+    /home/taskjuggler/tj3dvar/logs/ - Project execution logs tj3d_stdout.log and tj3d_stderr.log
+
+## Key Ports 
+
+Below are the different ports used in this example. You may change them as you see fit.
+
+    8080 - tj3web server
+    9001 - Supervisor web administration
+
+## Adding TaskJuggler services tj3d and tj3webd
+
+Assume that taskjuggler version 3 or higher is installed. Working directory of *.tjp and *.tjl is /home/taskjuggler/tj3dvar/projects/.  Folder should have user for taskjuggler and eventually group access for www-data.
+
+## Configure Taskjuggler and directories
+
+Do the following operations as user taskjuggler by either logging in as taskjuggler or executing `sudo su - taskjuggler`.
+
+Create the working directories as you see fit. Below is the structure used for this example.
+
+    /home/taskjuggler/tj3dvar/ - The folder where the daemon will do its work
+    /home/taskjuggler/tj3dvar/projects/ - Project files repository (I think)
+    /home/taskjuggler/tj3dvar/logs/ - Project execution logs tj3d_stdout.log and tj3d_stderr.log
+
+This can be done in the home directory with `mkdir tj3dvar;mkdir tj3dvar/projects;mkdir tj3dvar/logs` or by other means.
+
+Add the following file `/home/taskjuggler/taskjuggler.rc`:
     _global:
       authKey: [random key here]
       webServerPort: 8080
       _log:
-        logLevel: 3
-        outputLevel: 3
+        logLevel: 1
+        outputLevel: 1
 
-Add file /etc/supervisor/conf.g/tj3.conf:
+## Set up Supervisor
+
+These operations can be done as root.
+
+Add file /etc/supervisor/conf.g/tj3d.conf:
  
     [program:tj3d]
-    command = tj3d -d --config /var/www/redmine/taskjuggler/.taskjugglerrc --debug
-    directory = /var/www/redmine/taskjuggler/
+    command = tj3d
+    directory = /home/taskjuggler/tj3dvar/projects/
     priority = 1
     autostart = true
     autorestart = true
     exitcodes = 0
-    user = www-data
+    user = taskjuggler
     redirect_stderr = true
-    stdout_logfile = /var/www/redmine/taskjuggler/tj3d_stdout.log
-    stderr_logfile = /var/www/redmine/taskjuggler/tj3d_stderr.log
-    
+    stdout_logfile = /home/taskjuggler/tj3dvar/logs/tj3d_stdout.log
+    stderr_logfile = /home/taskjuggler/tj3dvar/logs/tj3d_stderr.log
+
+Add file /etc/supervisor/conf.g/tj3web.conf:
+
     [program:tj3webd]
     command = tj3webd -d --config /var/www/redmine/taskjuggler/.taskjugglerrc --debug
     directory = /var/www/redmine/taskjuggler/
@@ -102,10 +126,12 @@ Reload supervisor:
 
     # sudo supervisorctl reload
 
+# Bringing it all together
+
 Check http://localhost:9001/ with supervisor tj3d and tj3webd statuses.
 
 You now can have http://localhost:8080/taskjuggler with *«Welcome to the TaskJuggler Project Server»*
 
 Now you can add your project file by command:
 
-    $ tj3client add project.tji
+    $ tj3client add project.tjp

@@ -8,10 +8,10 @@ This howto describes how to set up the
 
 Add these lines to /etc/supervisor/supervisord.conf:
 
->  [inet_http_server]
->  port=:9001
->  username=[Username here]
->  password=[Password here]
+    [inet_http_server]
+    port=:9001
+    username=[Username here]
+    password=[Password here]
 
 You now can check supervisor at http://localhost:9001/ (username and password as above).
 
@@ -21,46 +21,43 @@ Assume that taskjuggler version 3 or higher is installed. Working directory of *
 
 Add file /var/www/redmine/taskjuggler/.taskjugglerrc:
 
-<pre><code class="YAML">
-_global:
-  authKey: [random key here]
-  webServerPort: 8080
-  _log:
-    logLevel: 3
-    outputLevel: 3
-</pre>
+    <code class="YAML">
+    _global:
+      authKey: [random key here]
+      webServerPort: 8080
+      _log:
+        logLevel: 3
+        outputLevel: 3
 
 Add file /etc/supervisor/conf.g/tj3.conf:
  
-<pre>
-[program:tj3d]
-command = tj3d -d --config /var/www/redmine/taskjuggler/.taskjugglerrc --debug
-directory = /var/www/redmine/taskjuggler/
-priority = 1
-autostart = true
-autorestart = true
-exitcodes = 0
-user = www-data
-redirect_stderr = true
-stdout_logfile = /var/www/redmine/taskjuggler/tj3d_stdout.log
-stderr_logfile = /var/www/redmine/taskjuggler/tj3d_stderr.log
-
-[program:tj3webd]
-command = tj3webd -d --config /var/www/redmine/taskjuggler/.taskjugglerrc --debug
-directory = /var/www/redmine/taskjuggler/
-priority = 2
-autostart = true
-autorestart = true
-exitcodes = 0
-user = www-data
-redirect_stderr = true
-stdout_logfile = /var/www/redmine/taskjuggler/tj3webd_stdout.log
-stderr_logfile = /var/www/redmine/taskjuggler/tj3webd_stderr.log
-</pre>
+    [program:tj3d]
+    command = tj3d -d --config /var/www/redmine/taskjuggler/.taskjugglerrc --debug
+    directory = /var/www/redmine/taskjuggler/
+    priority = 1
+    autostart = true
+    autorestart = true
+    exitcodes = 0
+    user = www-data
+    redirect_stderr = true
+    stdout_logfile = /var/www/redmine/taskjuggler/tj3d_stdout.log
+    stderr_logfile = /var/www/redmine/taskjuggler/tj3d_stderr.log
+    
+    [program:tj3webd]
+    command = tj3webd -d --config /var/www/redmine/taskjuggler/.taskjugglerrc --debug
+    directory = /var/www/redmine/taskjuggler/
+    priority = 2
+    autostart = true
+    autorestart = true
+    exitcodes = 0
+    user = www-data
+    redirect_stderr = true
+    stdout_logfile = /var/www/redmine/taskjuggler/tj3webd_stdout.log
+    stderr_logfile = /var/www/redmine/taskjuggler/tj3webd_stderr.log
 
 Reload supervisor:
 
- sudo supervisorctl reload
+    # sudo supervisorctl reload
 
 Check http://localhost:9001/ with supervisor tj3d and tj3webd statuses.
 
@@ -68,4 +65,4 @@ You now can have http://localhost:8080/taskjuggler with *«Welcome to the TaskJu
 
 Now you can add your project file by command:
 
- tj3client add project.tji
+    $ tj3client add project.tji

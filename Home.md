@@ -7,4 +7,4 @@ https://github.com/chris2fr/redmine_taskjuggler/blob/master/README.rdoc
 
 [[ScreenShots]] of the nominal use of 0.1 are available.
 
-Contributors experimented with using the internal server of TaskJuggler here [[ExperimentWithTJ3Server]].
+Contributors experimented with using the internal server of TaskJuggler here [[TJ3ServerUbuntuHowTo]].

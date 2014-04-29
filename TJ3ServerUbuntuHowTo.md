@@ -84,6 +84,7 @@ Create the working directories as you see fit. Below is the structure used for t
 This can be done in the home directory with `mkdir tj3dvar;mkdir tj3dvar/projects;mkdir tj3dvar/logs` or by other means.
 
 Add the following file `/home/taskjuggler/taskjuggler.rc`:
+
     _global:
       authKey: [random key here]
       webServerPort: 8080

@@ -1,4 +1,6 @@
-# Installing supervisor
+This howto describes how to set up the 
+
+# Installing supervisor 
 
  `sudo apt-get install supervisor`
 
@@ -8,8 +10,8 @@ Add these lines to /etc/supervisor/supervisord.conf:
 
 >  [inet_http_server]
 >  port=:9001
->  username=reddy
->  password=m@nky
+>  username=[Username here]
+>  password=[Password here]
 
 You now can check supervisor at http://localhost:9001/ (username and password as above).
 
@@ -21,7 +23,7 @@ Add file /var/www/redmine/taskjuggler/.taskjugglerrc:
 
 <pre><code class="YAML">
 _global:
-  authKey: topsecret
+  authKey: [random key here]
   webServerPort: 8080
   _log:
     logLevel: 3

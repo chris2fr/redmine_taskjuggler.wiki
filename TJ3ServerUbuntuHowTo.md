@@ -53,12 +53,24 @@ We will also create files here
 
 We will use a new user "taskjuggler" for the execution of the taskjuggler daemon. I added it with the command-line `adduser taskjuggler`. It has the home directory `/home/taskjuggler`. For the rest of this documentation, we will use this home directory.
 
-The following files and directories will be created for this setup. You may change them as you see fit.
+The following directories will be created for this setup. You may change them as you see fit.
 
-    /home/taskjuggler/taskjuggler.rc - The configuration file for tj3s
-    /home/taskjuggler/tj3dvar/ - The folder where the daemon will do its work
-    /home/taskjuggler/tj3dvar/projects/ - Project files repository (I think)
-    /home/taskjuggler/tj3dvar/logs/ - Project execution logs tj3d_stdout.log and tj3d_stderr.log
+    /home/taskjuggler/data/ - The folder where the daemon will do its work
+    /home/taskjuggler/data/projects/ - Project files repository (I think)
+    /home/taskjuggler/data/logs/ - Project execution logs tj3d_stdout.log and tj3d_stderr.log
+
+This can be done in the home directory with `mkdir tj3dvar;mkdir tj3dvar/projects;mkdir tj3dvar/logs` or by other means. Either create them as user taskjuggler, or `chown -R taskjuggler:taskjuggler data` afterwards.
+
+Taskjuggler will also use a configuration file. Add the following file `/home/taskjuggler/taskjuggler.rc`:
+
+    _global:
+      authKey: [random key here]
+      webServerPort: 8080
+      _log:
+        logLevel: 1
+        outputLevel: 1
+
+Again, if not created by taskjuggler, please `chown taskjuggler:taskjuggler taskjuggler.rc`.
 
 ## Key Ports 
 
@@ -69,30 +81,9 @@ Below are the different ports used in this example. You may change them as you s
 
 ## Adding TaskJuggler services tj3d and tj3webd
 
-Assume that taskjuggler version 3 or higher is installed. Working directory of *.tjp and *.tjl is /home/taskjuggler/tj3dvar/projects/.  Folder should have user for taskjuggler and eventually group access for www-data.
+Assume that taskjuggler version 3 or higher is installed. Working directory of *.tjp and *.tjl is /home/taskjuggler/data/projects/.  Folder should have user for taskjuggler and eventually group access for www-data.
 
-## Configure Taskjuggler and directories
-
-Do the following operations as user taskjuggler by either logging in as taskjuggler or executing `sudo su - taskjuggler`.
-
-Create the working directories as you see fit. Below is the structure used for this example.
-
-    /home/taskjuggler/tj3dvar/ - The folder where the daemon will do its work
-    /home/taskjuggler/tj3dvar/projects/ - Project files repository (I think)
-    /home/taskjuggler/tj3dvar/logs/ - Project execution logs tj3d_stdout.log and tj3d_stderr.log
-
-This can be done in the home directory with `mkdir tj3dvar;mkdir tj3dvar/projects;mkdir tj3dvar/logs` or by other means.
-
-Add the following file `/home/taskjuggler/taskjuggler.rc`:
-
-    _global:
-      authKey: [random key here]
-      webServerPort: 8080
-      _log:
-        logLevel: 1
-        outputLevel: 1
-
-## Set up Supervisor
+## Setting up Supervisor
 
 These operations can be done as root.
 
@@ -100,21 +91,21 @@ Add file /etc/supervisor/conf.g/tj3d.conf:
  
     [program:tj3d]
     command = tj3d
-    directory = /home/taskjuggler/tj3dvar/projects/
+    directory = /home/taskjuggler/data/projects/
     priority = 1
     autostart = true
     autorestart = true
     exitcodes = 0
     user = taskjuggler
     redirect_stderr = true
-    stdout_logfile = /home/taskjuggler/tj3dvar/logs/tj3d_stdout.log
-    stderr_logfile = /home/taskjuggler/tj3dvar/logs/tj3d_stderr.log
+    stdout_logfile = /home/taskjuggler/logs/tj3d_stdout.log
+    stderr_logfile = /home/taskjuggler/logs/tj3d_stderr.log
 
 Add file /etc/supervisor/conf.g/tj3web.conf:
 
     [program:tj3webd]
-    command = tj3webd -d --config /var/www/redmine/taskjuggler/.taskjugglerrc --debug
-    directory = /var/www/redmine/taskjuggler/
+    command = tj3webd
+    directory = /home/taskjuggler/projects/
     priority = 2
     autostart = true
     autorestart = true

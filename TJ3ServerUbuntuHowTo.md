@@ -43,6 +43,9 @@ We will use a new user "taskjuggler" for the execution of the taskjuggler daemon
 The following files and directories will be created for this setup
 
     /home/taskjuggler/taskjuggler.rc - The configuration file for tj3s
+    /home/taskjuggler/tj3dvar/ - The folder where the daemon will do its work
+    /home/taskjuggler/tj3dvar/projects/ - Project files repository (I think)
+    /home/taskjuggler/tj3dvar/logs/ - Project execution logs
 
 ## Setting up supervisor
 

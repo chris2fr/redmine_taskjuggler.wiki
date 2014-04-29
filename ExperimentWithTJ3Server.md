@@ -13,7 +13,7 @@ Add these lines to /etc/supervisor/supervisord.conf:
 
 You now can check supervisor at http://localhost:9001/ (username and password as above).
 
-h1. Adding TaskJuggler services tj3d and tj3webd
+# Adding TaskJuggler services tj3d and tj3webd
 
 Assume that taskjuggler version 3 or higher is installed. Working directory of *.tjp и *.tjl is /var/www/redmine/taskjuggler/ where /var/www/redmine/taskjuggler — symbolic link to /usr/local/share/redmine/public/. Folder should have user and group access for www-data (chown -R /var/www/redmine/taskjuggler www-data:www-data).
 

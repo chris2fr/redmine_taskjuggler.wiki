@@ -12,6 +12,7 @@ Taskjuggler also proposes a server infrastructure for the following purposes :
 [Supervisor](http://supervisord.org/) is a process control and monitoring framework. Supervisor will allow the continued execution and restarting if necessary of the different daemons in the Taskjuggler server infrastructure.
 
 Here is the infrastructure of the Taskjuggler server :
+
     tj3d - The Taskjuggler server daemon
     tj3client - The Taskjuggler program for interacting with tj3s over a network
     tj3webd - An optional webserver that publishes HTML reports from tj3d

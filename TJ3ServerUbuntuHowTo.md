@@ -77,6 +77,7 @@ Again, if not created by taskjuggler, please `chown taskjuggler:taskjuggler task
 Below are the different ports used in this example. You may change them as you see fit.
 
     8080 - tj3web server
+    8474 - defaut tj3d port
     9001 - Supervisor web administration
 
 ## Adding TaskJuggler services tj3d and tj3webd
@@ -90,7 +91,7 @@ These operations can be done as root.
 Add file /etc/supervisor/conf.g/tj3d.conf:
  
     [program:tj3d]
-    command = tj3d
+    command = tj3d -d --config /home/taskjuggler/taskjuggler.rc -p 8474
     directory = /home/taskjuggler/data/projects/
     priority = 1
     autostart = true
@@ -104,20 +105,24 @@ Add file /etc/supervisor/conf.g/tj3d.conf:
 Add file /etc/supervisor/conf.g/tj3web.conf:
 
     [program:tj3webd]
-    command = tj3webd
+    command = tj3webd -d --config /home/taskjuggler/taskjuggler.rc
     directory = /home/taskjuggler/projects/
     priority = 2
     autostart = true
     autorestart = true
     exitcodes = 0
-    user = www-data
+    user = taskjuggler
     redirect_stderr = true
-    stdout_logfile = /var/www/redmine/taskjuggler/tj3webd_stdout.log
-    stderr_logfile = /var/www/redmine/taskjuggler/tj3webd_stderr.log
+    stdout_logfile = /home/taskjuggler/logs/tj3webd_stdout.log
+    stderr_logfile = /home/taskjuggler/logs/tj3webd_stderr.log
 
 Reload supervisor:
 
     # sudo supervisorctl reload
+
+## Possible security precaution
+
+Security may be reinforced by taking the shell away from the taskjuggler user. This is in the `/etc/passwd` file.
 
 # Bringing it all together
 

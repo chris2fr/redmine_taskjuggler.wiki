@@ -1,5 +1,7 @@
 
-Here are some screenshots
+Here are some screenshots.
+
+These Screenshots seem to come from a subfolder "users"
 
 ![project_edit.png](https://raw.github.com/chris2fr/redmine_taskjuggler/0.1/users/christopher/images/project_edit.png)
 

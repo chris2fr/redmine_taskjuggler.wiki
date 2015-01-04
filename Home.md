@@ -1,10 +1,5 @@
-The demo is available here : http://redtask.configmagic.com/ (needs update)
-It is a vanilla Redmine 2.3 installation, so the admin password is admin:admin.
-You will need TaskJuggler 3 installed on your computer to make it work.
+The documentation for [redmine_taskjuggler](http://christopher.github.io/redmine_taskjuggler) is available in the [README.rdoc](https://github.com/chris2fr/redmine_taskjuggler/blob/master/README.rdoc) file at the top of the repository, and it the various files (markdown, rdoc, textile, txt) in the [./doc/](https://github.com/chris2fr/redmine_taskjuggler/blob/master/doc/) subfolder (including CREDITS, LICENSCE, etc.).
 
-See README.rdoc for more information : 
-https://github.com/chris2fr/redmine_taskjuggler/blob/master/README.rdoc
+The purpose of this wiki is more of a scratchpad for stuff to be included later in the documentation folder or elsewhere.
 
-[[ScreenShots]] of the nominal use of 0.1 are available.
-
-Contributors experimented with using the internal server of TaskJuggler here [[TJ3ServerUbuntuHowTo]].
+There is also a feature on GitHub for creating a website. That seems like a particularly interesting feature. If the website can be the guide, than that would be just dandy.

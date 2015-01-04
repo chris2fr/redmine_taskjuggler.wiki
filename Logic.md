@@ -1,1 +1,0 @@
-Several structural decisions need to be made for this plugin. This page is here to list them.
